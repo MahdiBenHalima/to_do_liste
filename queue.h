@@ -1,7 +1,7 @@
-#ifndef FILE_H_INCLUDED
-#define FILE_H_INCLUDED
-#include"tache.h"
-typedef struct
+#ifndef QUEUE_H_INCLUDED
+#define QUEUE_H_INCLUDED
+#include"task.h"
+typedef struct File
 {
     Tache tache ;
     struct File *suivant;
@@ -15,4 +15,4 @@ void libererFile(File **f);
 int chargerTachesDepuisFichier(File **f, const char *nomFichier);
 int sauvegarderTachesDansFichier(const File *f, const char *nomFichier);
 
-#endif // FILE_H_INCLUDED
+#endif // QUEUE_H_INCLUDED

@@ -1,5 +1,5 @@
-#ifndef UTIL_H_INCLUDED
-#define UTIL_H_INCLUDED
+#ifndef UTILS_H_INCLUDED
+#define UTILS_H_INCLUDED
 
 void enleverSautLigne(char* chaine);
 
@@ -13,4 +13,4 @@ int comparerDates(const char* d1, const char* d2);
 
 
 
-#endif // UTIL_H_INCLUDED
+#endif // UTILS_H_INCLUDED

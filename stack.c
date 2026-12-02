@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-#include"pile.h"
+#include"stack.h"
 void empiler(Pile **sommet,Tache t)
 {
     Pile *nouveau = (Pile*)malloc(sizeof(Pile));
@@ -16,13 +16,13 @@ void empiler(Pile **sommet,Tache t)
 int depiler (Pile **sommet,Tache *t) //ncopie tache depile fel varible li paseha utilisateur
 {
     Pile *asupp = *sommet;
-    *t = asupp->tache;
     if(*sommet==NULL)
     {
         return 0;
     }
     else
     {
+        *t = asupp->tache;
         *sommet = asupp ->suivant;
         free(asupp);
         return 1;
@@ -35,7 +35,7 @@ int pileEstVide(const Pile *sommet)
 }
 void afficherPile(const Pile *sommet)
 {
-    Pile *parcours =sommet;
+    const Pile *parcours =sommet;
     while(parcours !=NULL)
     {
         printf("Titre : %s\n", parcours->tache.titre);

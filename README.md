@@ -32,19 +32,19 @@ Priority and deadline are stored as task attributes; the current application doe
 ```mermaid
 flowchart TD
     U["User / terminal"] --> M["main.c — interactive menu"]
-    M --> Q["file.c — linked FIFO queue"]
-    Q --> T["tache.h — task record"]
-    Q --> S["sauvegarde.txt — text persistence"]
+    M --> Q["queue.c — linked FIFO queue"]
+    Q --> T["task.h — task record"]
+    Q --> S["tasks_storage.txt — text persistence"]
     S --> Q
-    P["pile.c — standalone LIFO stack"] --> T
-    V["util.c — string and date helpers"]
+    P["stack.c — standalone LIFO stack"] --> T
+    V["utils.c — string and date helpers"]
 ```
 
 The stack and utility modules are part of the repository but are not used by the main application flow.
 
 ## Data model
 
-The task structure is declared in `tache.h`:
+The task structure is declared in `task.h`:
 
 ```c
 typedef struct
@@ -88,26 +88,26 @@ The queue stores O(n) nodes. The enqueue operation is linear because the impleme
 
 ### LIFO linked stack
 
-The standalone stack module implements push, pop, empty checks, traversal and cleanup. Push and pop are designed to operate at the head in O(1). The current pop implementation requires a null-check correction before it is safe to call on an empty stack.
+The standalone stack module implements push, pop, empty checks, traversal and cleanup. Push and pop are designed to operate at the head in O(1). The pop implementation checks for an empty stack before dereferencing its head.
 
 ## Repository structure
 
 ```text
 to_do_liste/
 ├── main.c             # Menu, input and application lifecycle
-├── tache.h            # Task data structure
-├── file.c             # Queue operations and text persistence
-├── file.h             # Queue interface
-├── pile.c             # Standalone stack operations
-├── pile.h             # Stack interface
-├── util.c             # String and date helper functions
-├── util.h             # Utility interface
+├── task.h            # Task data structure
+├── queue.c             # Queue operations and text persistence
+├── queue.h             # Queue interface
+├── stack.c             # Standalone stack operations
+├── stack.h             # Stack interface
+├── utils.c             # String and date helper functions
+├── utils.h             # Utility interface
 ├── CMakeLists.txt     # C11 build configuration
-├── sauvegarde.txt     # Existing local storage example
-└── to do liste.cbp    # Code::Blocks project configuration
+├── tasks_storage.example.txt # Existing local storage example
+└── task_manager.cbp    # Code::Blocks project configuration
 ```
 
-Legacy IDE configuration and compiled artifacts are also present in the current repository. They are not needed to build the source.
+Generated build artifacts and local IDE metadata are excluded from source control.
 
 ## Getting started
 
@@ -129,13 +129,13 @@ cd to_do_liste
 The main application only requires the queue module. Compile it directly to avoid including the standalone utility and stack modules:
 
 ```bash
-gcc -std=c11 -Wall -Wextra main.c file.c -o todo
+gcc -std=c11 -Wall -Wextra main.c queue.c -o todo
 ```
 
 On Windows with MinGW:
 
 ```powershell
-gcc -std=c11 -Wall -Wextra main.c file.c -o todo.exe
+gcc -std=c11 -Wall -Wextra main.c queue.c -o todo.exe
 .\todo.exe
 ```
 
@@ -145,7 +145,7 @@ On Linux or macOS:
 ./todo
 ```
 
-The current queue header contains an inconsistent struct tag, so compilers may report incompatible pointer types. Strict compiler configurations can reject the build. See Known limitations below.
+The queue uses a named self-referential structure.
 
 ### CMake build
 
@@ -156,7 +156,7 @@ cmake -S . -B build
 cmake --build build
 ```
 
-The executable location depends on the selected generator and configuration. The utility source currently lacks the standard header for isdigit, so a strict compiler may reject the full build until that issue is fixed.
+The executable location depends on the selected generator and configuration. 
 
 ## Example usage
 
@@ -175,7 +175,7 @@ For example, enter option 1 to add a task with a title, description, deadline an
 
 ## Persistence format
 
-The application uses a relative file path, `sauvegarde.txt`, in the current working directory. Each task is serialized as four consecutive lines:
+The application uses `tasks_storage.txt` in the current working directory. To start with the original sample, copy `tasks_storage.example.txt` to that path. Existing local `sauvegarde.txt` files can be copied there as well. Each task is serialized as four consecutive lines:
 
 ```text
 Review data structures
@@ -200,18 +200,15 @@ This is an illustrative record, not the repository's existing saved data. The fi
 
 The repository preserves an early implementation of the project. Source inspection identified the following improvement opportunities:
 
-- Correct the queue's self-referential struct declaration and include ctype.h in the utility source.
-- Check an empty stack before dereferencing its head in pop.
-- Validate numeric input, string lengths and complete calendar dates; correct the standalone date-validation condition.
+- Validate numeric input, string lengths and complete calendar dates.
 - Handle incomplete or malformed persistence records and propagate save/allocation failures to the menu.
 - Maintain a queue tail pointer for O(1) insertion.
 - Add editing, arbitrary-task removal or priority-based ordering if required.
-- Exclude generated binaries and local IDE metadata from future commits.
-- Introduce automated regression tests and compiler/sanitizer checks.
+- Extend regression tests and add sanitizer checks.
 
 ## Validation status
 
-This README is based on inspection of the actual versioned C source and build configuration. No successful build, runtime test or benchmark is asserted here; the repository does not currently contain an automated test suite.
+This README is based on inspection of the actual versioned C source and build configuration. GitHub Actions builds the CMake target and runs a CLI persistence smoke test. See the Actions tab for actual results. No benchmark is asserted here.
 
 ---
 

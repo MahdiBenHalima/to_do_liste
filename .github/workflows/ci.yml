@@ -1,0 +1,22 @@
+name: C build and smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_C_FLAGS='-Wall -Wextra -Werror'
+          cmake --build build
+      - name: Test task persistence
+        run: |
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          printf '1\nTest task\nDescription\n15/12/2026\n2\n4\n' | "$GITHUB_WORKSPACE/build/task_manager"
+          grep -Fx 'Test task' tasks_storage.txt
+          printf '2\n3\n4\n' | "$GITHUB_WORKSPACE/build/task_manager" | tee output.txt
+          grep -F 'Test task' output.txt
+          test ! -s tasks_storage.txt

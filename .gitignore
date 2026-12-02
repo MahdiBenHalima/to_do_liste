@@ -1,0 +1,11 @@
+build/
+cmake-build-*/
+bin/
+obj/
+.idea/
+*.o
+*.exe
+*.depend
+*.layout
+tasks_storage.txt
+sauvegarde.txt

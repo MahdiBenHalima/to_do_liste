@@ -1,5 +1,5 @@
-#ifndef TACHE_H_INCLUDED
-#define TACHE_H_INCLUDED
+#ifndef TASK_H_INCLUDED
+#define TASK_H_INCLUDED
 typedef struct
 {
     char titre [100];
@@ -13,4 +13,4 @@ void afficherTaches(const Tache *liste);
 
 
 
-#endif // TACHE_H_INCLUDED
+#endif // TASK_H_INCLUDED

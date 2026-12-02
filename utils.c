@@ -1,12 +1,13 @@
+#include <ctype.h>
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
-#include"util.h"
+#include"utils.h"
 
 
 void enleverSautLigne(char* chaine)   //  chaine lezem toufa bel \0 mouch  \n bech yejmou les fontions mta3 string yemchiw mrigel
 {
-    for(int i=0;i<strlen(chaine);i++)
+    for(size_t i=0;i<strlen(chaine);i++)
     {
         if(chaine[i]=='\n')
         {
@@ -19,7 +20,7 @@ void enleverSautLigne(char* chaine)   //  chaine lezem toufa bel \0 mouch  \n be
 
 void chaineMinuscule(char* chaine)
 {
-    for(int i = 0 ;i<strlen(chaine);i++)
+    for(size_t i = 0 ;i<strlen(chaine);i++)
     {
         if((chaine[i]>=65) && (chaine[i] <=90))
             chaine[i]+=32;
@@ -32,11 +33,11 @@ int dateValide(const char* date)
 {
     if(strlen(date)!=10)
         return 0;
-    if((date[2]=='/')&&(date[5]=='/'))
+    if((date[2]!='/')||(date[5]!='/'))
         {
             return 0;
         }
-    for(int i =0;i<strlen(date);i++)
+    for(size_t i =0;i<strlen(date);i++)
         {
             if(i==2||i==5)
                 continue;
@@ -57,7 +58,7 @@ int comparerDates(const char* d1, const char* d2)
     for (int i = 0; i < 10; i++) {
         if (i == 2 || i == 5) continue;
         if (!isdigit(d1[i]) || !isdigit(d2[i]))
-            return -2; // caractère non numérique
+            return -2; // caractÃ¨re non numÃ©rique
     }
 
     int jour1  = (d1[0] - '0') * 10 + (d1[1] - '0');

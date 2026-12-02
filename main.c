@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "file.h"
-#include "tache.h"
-#define FICHIER_SAUVEGARDE "sauvegarde.txt"
+#include "queue.h"
+#include "task.h"
+#define FICHIER_SAUVEGARDE "tasks_storage.txt"
 
 void lireChaine(char *buffer, int taille) {
     if (fgets(buffer, taille, stdin) != NULL) {

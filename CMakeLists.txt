@@ -1,16 +1,16 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(to_do_liste C)
+project(task_manager C)
 
 set(CMAKE_C_STANDARD 11)
 
-add_executable(to_do_liste
+add_executable(task_manager
         main.c
-        file.c
-        pile.c
-        util.c
-        file.h
-        pile.h
-        util.h
-        tache.h
+        queue.c
+        stack.c
+        utils.c
+        queue.h
+        stack.h
+        utils.h
+        task.h
 )

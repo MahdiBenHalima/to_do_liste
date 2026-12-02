@@ -1,6 +1,6 @@
-#ifndef PILE_H_INCLUDED
-#define PILE_H_INCLUDED
-#include "tache.h"
+#ifndef STACK_H_INCLUDED
+#define STACK_H_INCLUDED
+#include "task.h"
 typedef struct Pile {
     Tache tache;
     struct Pile* suivant;
@@ -13,4 +13,4 @@ void libererPile(Pile **sommet);
 
 
 
-#endif // PILE_H_INCLUDED
+#endif // STACK_H_INCLUDED
