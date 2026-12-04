@@ -1,12 +1,15 @@
-# To-Do List | C Task Management CLI
+# To-Do List — C Task Management CLI
 
+[![CI](https://github.com/MahdiBenHalima/to_do_liste/actions/workflows/ci.yml/badge.svg)](https://github.com/MahdiBenHalima/to_do_liste/actions/workflows/ci.yml)
 ![Language](https://img.shields.io/badge/Language-C11-A8B9CC?logo=c&logoColor=white)
 ![Build](https://img.shields.io/badge/Build-CMake-064F8C?logo=cmake&logoColor=white)
 ![Interface](https://img.shields.io/badge/Interface-CLI-555555)
 
 A lightweight command-line task management application written in C, demonstrating dynamic data structures, manual memory management, modular programming and persistent file storage.
 
-**Author:** Mahdi Ben Halima
+**Author:** Mahdi Ben Halima | Academic programming project | ENET’Com
+
+[Architecture](#system-architecture) · [Data structures](#data-structures-and-algorithms) · [Quick start](#getting-started) · [Validation](#validation-status)
 
 ## Overview
 
@@ -14,7 +17,7 @@ The application manages a collection of tasks through a French-language interact
 
 This project focuses on fundamental C programming and data structure implementation without external libraries or a database.
 
-## Implemented features
+## Engineering highlights
 
 | Feature | Behavior |
 |---|---|
@@ -26,6 +29,10 @@ This project focuses on fundamental C programming and data structure implementat
 | Stack module | Separate linked LIFO stack implementation, not connected to the current CLI |
 
 Priority and deadline are stored as task attributes; the current application does not sort tasks by priority or deadline, edit individual tasks, or remove an arbitrary selected task.
+
+## Engineering problem
+
+Implement a persistent task manager using only the C standard library, with explicit ownership of dynamically allocated records and modular interfaces for storage and data structures.
 
 ## System architecture
 
@@ -64,13 +71,9 @@ The fixed-size character arrays reserve space for the terminating null character
 
 The active task manager uses a singly linked list. Enqueue traverses to the last node and appends a new task; dequeue removes the first node and frees its memory.
 
-```text
-Head
-  |
-  v
-[Task A] -> [Task B] -> [Task C] -> NULL
-   ^                       ^
- Remove oldest           Append
+```mermaid
+flowchart LR
+    H["Queue head"] --> A["Task A"] --> B["Task B"] --> C["Task C"] --> N["NULL"]
 ```
 
 | Operation | Function | Time complexity |
@@ -186,7 +189,7 @@ Practice linked lists and queues
 
 This is an illustrative record, not the repository's existing saved data. The file is rewritten when the user selects the save-and-exit option. There is no automatic save after each operation. To experiment without changing the existing sample file, launch the executable from a separate writable directory.
 
-## Engineering concepts demonstrated
+## Technical contributions
 
 - C structures, pointers and pointers to pointers.
 - Dynamic memory allocation with malloc and deallocation with free.
@@ -196,7 +199,7 @@ This is an illustrative record, not the repository's existing saved data. The fi
 - Terminal interaction and fixed-size string buffers.
 - Algorithmic complexity analysis and basic build configuration.
 
-## Known limitations and improvement opportunities
+## Limitations and roadmap
 
 The repository preserves an early implementation of the project. Source inspection identified the following improvement opportunities:
 
